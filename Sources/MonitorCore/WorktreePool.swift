@@ -159,7 +159,8 @@ public final class WorktreePool {
             guard WorktreeScanner.isDirectory(path), WorktreeScanner.realPath(path) == path else {
                 throw WorktreePoolError("slot is not a real directory")
             }
-            if let why = Worktrees.usage(of: path, processes: context.processes, cwds: context.cwds, sessions: context.sessions) {
+            if let why = Worktrees.usage(of: path, processes: context.processes, cwds: context.cwds, sessions: context.sessions,
+                                         codexThreads: context.codexThreads) {
                 throw WorktreePoolError(why)
             }
         }
