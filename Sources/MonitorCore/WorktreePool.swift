@@ -50,7 +50,7 @@ public final class WorktreePool {
         }
         return try locked {
             let trees = try worktrees()
-            let context = LiveContext.capture()
+            let context = try LiveContext.capture()
             // A branch is a task identity: resume it before looking for a free slot.
             if let existing = trees.first(where: { $0.branch == branch }) {
                 guard (1...size).contains(where: { existing.path == slot($0) }) else {
